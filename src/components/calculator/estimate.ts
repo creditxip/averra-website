@@ -1,4 +1,6 @@
-/** Illustrative operational estimate. Not a price, a quote, or a savings guarantee. */
+/** Illustrative operational estimate. Not a price, a quote, or a savings guarantee.
+ * Implementation fees are published separately as starting prices and are not added here.
+ */
 
 export const SCHOOL_WEEKS = 40;
 

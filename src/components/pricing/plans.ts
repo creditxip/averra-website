@@ -1,4 +1,6 @@
 export type Plan = { name: string; impl: string; monthly: string; features: string[]; note?: string; cta: string; highlight?: boolean };
+
+/** `impl` is a starting price. Show it with "starting at". The final fee can be higher. */
 export const PLANS: Plan[] = [
   { name: "Essential", impl: "$1,500", monthly: "$249/mo", cta: "Schedule a Personalized Demo",
     features: ["Branded school portal", "Student dashboard", "Announcements", "School resource center", "Basic administration", "Initial configuration"],
@@ -23,3 +25,15 @@ export const TABLE: [string, (boolean | string)[]][] = [
   ["Multi-campus configuration", [false, false, true]],
   ["Dedicated onboarding", [false, false, true]],
 ];
+
+export const IMPLEMENTATION_FEE_HIGHER =
+  "The final implementation fee depends on scope and can be higher.";
+
+function listStartingFees(plans: Plan[]) {
+  const parts = plans.map((plan) => `${plan.name} ${plan.impl}`);
+  if (parts.length <= 1) return parts.join("");
+  return `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
+}
+
+/** Published floors for every place that mentions an implementation fee. */
+export const IMPLEMENTATION_FEE_NOTE = `One-time implementation, starting at ${listStartingFees(PLANS)}. ${IMPLEMENTATION_FEE_HIGHER}`;

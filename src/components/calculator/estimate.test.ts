@@ -58,6 +58,12 @@ describe("operational estimate", () => {
     expect(changed.totalOperationalValue).toBe(original.totalOperationalValue);
   });
 
+  it("does not price an implementation fee or a first-year total", () => {
+    const result = estimate(base);
+    expect(result).not.toHaveProperty("implementation");
+    expect(result).not.toHaveProperty("firstYear");
+  });
+
   it("treats blank or negative figures as zero and caps the consolidation assumption at 100%", () => {
     const result = estimate({
       ...base,
