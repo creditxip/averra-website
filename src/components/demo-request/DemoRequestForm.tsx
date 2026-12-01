@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
+import { sendDemoRequestEmail } from "./notify";
 import { demoSchema, ENROLLMENT, INTERESTS, PACKAGES, SOFTWARE, STEP_FIELDS, isFreeMail, packageFromInterest, type DemoForm } from "./schema";
 
 const LABELS = ["About you", "Your school", "Interests", "Review"];
@@ -34,7 +35,20 @@ export function DemoRequestForm({ interest, onClose }: { interest: string | null
       enrollment: d.enrollment, current_software: d.software, other_software: d.otherSoftware || null, interests: d.interests,
       package_preference: d.packagePreference || null, notes: d.notes || null,
     });
-    setStatus(error ? "error" : "done");
+    if (error) {
+      setStatus("error");
+      return;
+    }
+    // The inbox notice is extra. A saved request is still received if mail fails.
+    try {
+      await sendDemoRequestEmail(d);
+    } catch (notifyError) {
+      console.warn(
+        "[demo-request] Email notification could not be sent. The request is still saved.",
+        notifyError,
+      );
+    }
+    setStatus("done");
   });
 
   if (status === "done") {
