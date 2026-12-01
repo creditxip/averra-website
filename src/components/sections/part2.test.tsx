@@ -39,6 +39,17 @@ describe("sections 6–9 and 11", () => {
     expect(screen.getByText("Current annual technology expenses")).toBeInTheDocument();
     expect(screen.getByText("A customized AVERRA proposal")).toBeInTheDocument();
     expect(screen.getByText("Tailored to your school")).toBeInTheDocument();
+    expect(screen.getByText("One-time implementation, starting at")).toBeInTheDocument();
+    expect(screen.getByText("$1,500")).toBeInTheDocument();
+    expect(screen.getByText("$3,500")).toBeInTheDocument();
+    expect(screen.getByText("$7,500")).toBeInTheDocument();
+    expect(
+      screen.getByText(/A first-year total is at least the starting implementation fee/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/This estimate does not show a first-year total/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/final implementation fee depends on scope and can be higher/),
+    ).toBeInTheDocument();
     expect(
       screen.getByText(/Illustrative estimate based on the figures and assumptions you enter/),
     ).toBeInTheDocument();

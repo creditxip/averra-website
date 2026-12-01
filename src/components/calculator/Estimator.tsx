@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { useDemoRequest } from "@/context/DemoRequestContext";
 import { cn } from "@/lib/utils";
+import { IMPLEMENTATION_FEE_HIGHER, PLANS } from "@/components/pricing/plans";
 import { estimate, SCHOOL_WEEKS, SCENARIOS, type ScenarioId } from "./estimate";
 
 const usd = (n: number) =>
@@ -330,6 +331,23 @@ export function Estimator() {
                 <ArrowRight aria-hidden />
               </Button>
             </div>
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-hairline-dark p-5">
+            <p className="text-sm text-on-dark-muted">One-time implementation, starting at</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {PLANS.map((plan) => (
+                <li key={plan.name} className="flex items-baseline justify-between gap-3">
+                  <span>{plan.name}</span>
+                  <span className="font-semibold tabular-nums">{plan.impl}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm leading-relaxed text-on-dark-muted">
+              A first-year total is at least the starting implementation fee plus the monthly
+              subscription. {IMPLEMENTATION_FEE_HIGHER} This estimate does not show a first-year
+              total.
+            </p>
           </div>
         </div>
       </div>

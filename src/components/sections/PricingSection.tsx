@@ -4,11 +4,12 @@ import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { bookHref } from "@/lib/booking";
-import { PLANS, TABLE } from "@/components/pricing/plans";
+import { IMPLEMENTATION_FEE_HIGHER, IMPLEMENTATION_FEE_NOTE, PLANS, TABLE } from "@/components/pricing/plans";
 import { cn } from "@/lib/utils";
 
 const FAQ: [string, string][] = [
-  ["What's included in implementation?", "Implementation covers discovery, platform configuration (roles, permissions, modules and content), branding, and launch preparation for your package. Plus and Institutional also include initial staff training; scope is confirmed in your proposal."],
+  ["What's included in implementation?", `Implementation covers discovery, platform configuration (roles, permissions, modules and content), branding, and launch preparation for your package. Plus and Institutional also include initial staff training; scope is confirmed in your proposal. ${IMPLEMENTATION_FEE_NOTE}`],
+  ["Can the implementation fee be higher than the starting price?", IMPLEMENTATION_FEE_NOTE],
   ["Is the subscription billed monthly or annually?", "Billing terms are agreed in your proposal."],
   ["How is AI usage handled?", "AI features include usage allowances appropriate to your plan. AVERRA does not offer unlimited AI usage; we'll size allowances with you based on your community and expected use."],
   ["Can we start with Essential and upgrade?", "Yes. Schools can start with Essential and move to Plus or Institutional later. Any additional implementation work for new modules is scoped at the time of upgrade."],
@@ -17,7 +18,7 @@ const FAQ: [string, string][] = [
 export function PricingSection() {
   return (
     <SectionShell id="pricing" eyebrow="Pricing" title="Transparent Starting Prices." tone="dark">
-      <p className="mt-5 max-w-2xl text-lg text-on-dark/70">A one-time implementation to set up your school, plus a monthly subscription. Final pricing is tailored to your institution.</p>
+      <p className="mt-5 max-w-2xl text-lg text-on-dark/70">A one-time implementation to set up your school, plus a monthly subscription. Implementation fees start at the amounts below, and the final fee can be higher. Final pricing is tailored to your institution.</p>
 
       <div className="mt-16 grid items-start gap-6 lg:grid-cols-3">
         {PLANS.map((p, i) => (
@@ -25,7 +26,7 @@ export function PricingSection() {
             {p.highlight && <span className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-navy">Most comprehensive for most schools</span>}
             <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-mint">AVERRA {p.name}</h3>
             <div className="mt-6 space-y-3">
-              <PriceBlock badge="One-time" label="Implementation" prefix="starting at" value={p.impl} />
+              <PriceBlock badge="One-time" label="Implementation" prefix="starting at" value={p.impl} note={IMPLEMENTATION_FEE_HIGHER} />
               <PriceBlock badge="Recurring" label="Monthly subscription" prefix={p.monthly.startsWith("$") ? "starting at" : ""} value={p.monthly} />
             </div>
             <ul className="mt-7 space-y-2.5 text-sm">
@@ -40,6 +41,7 @@ export function PricingSection() {
       </div>
 
       <div className="mt-10 space-y-1 text-center text-sm text-on-dark/60">
+        <p>{IMPLEMENTATION_FEE_NOTE}</p>
         <p>Final costs depend on enrollment, AI usage, integrations, customization, support requirements, and implementation scope.</p>
         <p>AI features include usage allowances appropriate to your plan; AVERRA does not offer unlimited AI usage.</p>
       </div>
@@ -81,7 +83,7 @@ export function PricingSection() {
   );
 }
 
-function PriceBlock({ badge, label, prefix, value }: { badge: string; label: string; prefix: string; value: string }) {
+function PriceBlock({ badge, label, prefix, value, note }: { badge: string; label: string; prefix: string; value: string; note?: string }) {
   return (
     <div className="rounded-2xl border border-on-dark/10 bg-navy/60 p-4">
       <div className="flex items-center justify-between">
@@ -89,6 +91,7 @@ function PriceBlock({ badge, label, prefix, value }: { badge: string; label: str
         <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider", badge === "One-time" ? "bg-lavender/20 text-lavender" : "bg-mint/15 text-mint")}>{badge}</span>
       </div>
       <p className="mt-2"><span className="text-xs text-on-dark/60">{prefix} </span><span className="text-3xl font-semibold tracking-tight">{value}</span></p>
+      {note && <p className="mt-2 text-xs leading-relaxed text-on-dark/60">{note}</p>}
     </div>
   );
 }
