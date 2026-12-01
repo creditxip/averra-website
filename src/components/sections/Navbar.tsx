@@ -5,15 +5,22 @@ import { Wordmark } from "@/components/ui/wordmark";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export const NAV_LINKS: { label: string; href: string; wide?: boolean }[] = [
+export const NAV_LINKS: { label: string; href: string; show?: "lg" | "xl" }[] = [
   { label: "Platform", href: "/#platform" },
   { label: "Teachers", href: "/#teachers" },
   { label: "Families", href: "/#families" },
   { label: "AI", href: "/#ai" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Trust", href: "/#trust" },
-  { label: "Book a demo", href: "/book#book", wide: true },
+  { label: "Try the interactive demo", href: "/demo", show: "lg" },
+  { label: "Book a demo", href: "/book#book", show: "xl" },
 ];
+
+function desktopLinkClass(show?: "lg" | "xl") {
+  if (show === "xl") return "hidden xl:list-item";
+  if (show === "lg") return "hidden lg:list-item";
+  return undefined;
+}
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -40,12 +47,20 @@ export function Navbar() {
         scrolled ? "border-hairline" : "border-transparent",
       )}
     >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="/#top" aria-label="AVERRA home"><Wordmark /></a>
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+      >
+        <a href="/#top" aria-label="AVERRA home">
+          <Wordmark />
+        </a>
         <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((l) => (
-            <li key={l.href} className={l.wide ? "hidden lg:list-item" : undefined}>
-              <a href={l.href} className="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <li key={l.href} className={desktopLinkClass(l.show)}>
+              <a
+                href={l.href}
+                className="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
                 {l.label}
               </a>
             </li>
@@ -77,16 +92,22 @@ export function Navbar() {
             className="overflow-hidden border-t border-hairline md:hidden"
           >
             <ul className="flex flex-col px-6 py-4">
-              {NAV_LINKS.map((l) => (
+              {NAV_LINKS.filter((l) => l.href === "/demo" || !l.show).map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} onClick={() => setOpen(false)} className="block whitespace-nowrap py-3 text-lg font-medium tracking-tight">
+                  <a
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="block whitespace-nowrap py-3 text-lg font-medium tracking-tight"
+                  >
                     {l.label}
                   </a>
                 </li>
               ))}
               <li className="pt-3">
                 <Button variant="hero" size="xl" className="w-full" asChild>
-                  <a href="/book" onClick={() => setOpen(false)}>Schedule a Demo</a>
+                  <a href="/book" onClick={() => setOpen(false)}>
+                    Schedule a Demo
+                  </a>
                 </Button>
               </li>
             </ul>
