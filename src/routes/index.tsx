@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DemoRequestProvider } from "@/context/DemoRequestContext";
-import { BackgroundOrbs } from "@/components/orbs/BackgroundOrbs";
-import { Navbar } from "@/components/sections/Navbar";
+import { SiteFrame } from "@/components/sections/SiteFrame";
 import { Hero } from "@/components/sections/Hero";
 import { NotifySection } from "@/components/sections/NotifySection";
 import { PlatformSection } from "@/components/sections/PlatformSection";
@@ -16,7 +14,6 @@ import { AppsSection } from "@/components/sections/AppsSection";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { TrustSection } from "@/components/sections/TrustSection";
 import { GetStartedSection } from "@/components/sections/GetStartedSection";
-import { Footer } from "@/components/sections/Footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,34 +44,21 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <DemoRequestProvider>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-card focus:px-4 focus:py-2"
-      >
-        Skip to content
-      </a>
-      <Navbar />
-      <main id="main" className="relative z-10">
-        <BackgroundOrbs />
-        <Hero />
-        <NotifySection />
-        <PlatformSection />
-        <TeachersSection />
-        <FamiliesSection />
-        <AiDemosSection />
-        <CompareSection />
-        <CalculatorSection />
-        <MarketsSection />
-        <SchoolLogosSection />
-        <AppsSection />
-        <PricingSection />
-        <TrustSection />
-        <GetStartedSection />
-      </main>
-      <div className="relative z-10">
-        <Footer />
-      </div>
-    </DemoRequestProvider>
+    <SiteFrame>
+      <Hero />
+      <NotifySection />
+      <PlatformSection />
+      <TeachersSection />
+      <FamiliesSection />
+      <AiDemosSection />
+      <CompareSection />
+      <CalculatorSection />
+      <MarketsSection />
+      <SchoolLogosSection />
+      <AppsSection />
+      <PricingSection />
+      <TrustSection />
+      <GetStartedSection />
+    </SiteFrame>
   );
 }

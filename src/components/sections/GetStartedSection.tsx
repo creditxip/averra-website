@@ -2,10 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
-import { useDemoRequest } from "@/context/DemoRequestContext";
 
 export function GetStartedSection() {
-  const { openDemo } = useDemoRequest();
   const reduce = useReducedMotion();
   return (
     <section id="get-started" aria-labelledby="get-started-title" data-tone="dark" className="overflow-hidden bg-navy py-32 text-on-dark sm:py-44"
@@ -15,7 +13,12 @@ export function GetStartedSection() {
         <h2 id="get-started-title" className="text-display text-4xl sm:text-6xl md:text-7xl">Give Your School the Digital Experience It Deserves.</h2>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-on-dark/70">Discover how Averra can bring your students, families, educators, and administrators together.</p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button variant="hero" size="xl" onClick={openDemo}>Schedule a Personalized Demo<ArrowRight aria-hidden /></Button>
+          <Button variant="hero" size="xl" asChild>
+            <a href="/book">
+              Schedule a Personalized Demo
+              <ArrowRight aria-hidden />
+            </a>
+          </Button>
           <Button variant="outline" size="xl" className="border-on-dark/25 bg-transparent text-on-dark hover:bg-on-dark/10 hover:text-on-dark" onClick={() => document.getElementById("platform")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })}>Explore Averra</Button>
         </div>
       </Reveal>
