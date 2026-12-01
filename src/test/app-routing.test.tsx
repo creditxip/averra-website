@@ -14,4 +14,13 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches a page for /book", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/book");
+
+    expect(matches.at(-1)?.routeId).toBe("/book");
+    expect(matches.at(-1)?.pathname).toBe("/book");
+  });
 });

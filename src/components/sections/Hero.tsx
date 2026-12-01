@@ -1,13 +1,11 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useDemoRequest } from "@/context/DemoRequestContext";
 import { HeroInterfaces } from "./HeroInterfaces";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
-  const { openDemo } = useDemoRequest();
   const reduce = useReducedMotion();
   const fade = (d: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease } };
@@ -32,9 +30,11 @@ export function Hero() {
             simplifying teaching, connecting families, and modernizing school operations.
           </motion.p>
           <motion.div {...fade(0.24)} className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button variant="hero" size="xl" onClick={openDemo}>
-              Schedule a Personalized Demo
-              <ArrowRight aria-hidden />
+            <Button variant="hero" size="xl" asChild>
+              <a href="/book">
+                Schedule a Personalized Demo
+                <ArrowRight aria-hidden />
+              </a>
             </Button>
             <Button variant="subtle" size="xl" asChild>
               <a href="#platform">Explore the Platform</a>

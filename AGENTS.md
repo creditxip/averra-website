@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 - Landing page sections live one-per-file in src/components/sections and render via SectionShell (anchored id + data-tone); orb brightness reads data-tone="dark".
-- All demo CTAs call openDemo() from src/context/DemoRequestContext so the single modal stays the one entry point.
+- Primary demo calls to action (nav, hero, pricing, calculator, and the final CTA) link to /book, which embeds the live Cal.com calendar. The multi-step demo request form stays available through openDemo() from src/context/DemoRequestContext, including the "Prefer to send details first?" option on /book.
 - Background 3D orbs live in one fixed lazy-loaded canvas (src/components/orbs) rendered inside <main>; section backgrounds stay non-positioned and content sits at z-10 so orbs show over dark backgrounds but under text; scroll-driven configs are seeded so layout is stable.
 - Interactive product demos live one-per-file in src/components/demos, registered in registry.ts with React.lazy and opened via DemoModal; they share AppShell primitives and hold only local state.
 - Demo requests are validated with the zod schema in src/components/demo-request/schema.ts and inserted from the browser into demo_requests, which allows anonymous insert only (no reads) so leads are kept but never exposed.

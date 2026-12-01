@@ -3,20 +3,19 @@ import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Wordmark } from "@/components/ui/wordmark";
 import { Button } from "@/components/ui/button";
-import { useDemoRequest } from "@/context/DemoRequestContext";
 import { cn } from "@/lib/utils";
 
-export const NAV_LINKS = [
-  { label: "Platform", href: "#platform" },
-  { label: "Teachers", href: "#teachers" },
-  { label: "Families", href: "#families" },
-  { label: "AI", href: "#ai" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Trust", href: "#trust" },
+export const NAV_LINKS: { label: string; href: string; wide?: boolean }[] = [
+  { label: "Platform", href: "/#platform" },
+  { label: "Teachers", href: "/#teachers" },
+  { label: "Families", href: "/#families" },
+  { label: "AI", href: "/#ai" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Trust", href: "/#trust" },
+  { label: "Book a demo", href: "/book#book", wide: true },
 ];
 
 export function Navbar() {
-  const { openDemo } = useDemoRequest();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -42,19 +41,19 @@ export function Navbar() {
       )}
     >
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a href="#top" aria-label="AVERRA home"><Wordmark /></a>
+        <a href="/#top" aria-label="AVERRA home"><Wordmark /></a>
         <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <li key={l.href} className={l.wide ? "hidden lg:list-item" : undefined}>
+              <a href={l.href} className="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <Button variant="hero" size="sm" className="hidden h-9 px-4 sm:inline-flex" onClick={openDemo}>
-            Schedule a Demo
+          <Button variant="hero" size="sm" className="hidden h-9 px-4 sm:inline-flex" asChild>
+            <a href="/book">Schedule a Demo</a>
           </Button>
           <button
             type="button"
@@ -80,14 +79,14 @@ export function Navbar() {
             <ul className="flex flex-col px-6 py-4">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} onClick={() => setOpen(false)} className="block py-3 text-lg font-medium tracking-tight">
+                  <a href={l.href} onClick={() => setOpen(false)} className="block whitespace-nowrap py-3 text-lg font-medium tracking-tight">
                     {l.label}
                   </a>
                 </li>
               ))}
               <li className="pt-3">
-                <Button variant="hero" size="xl" className="w-full" onClick={() => { setOpen(false); openDemo(); }}>
-                  Schedule a Demo
+                <Button variant="hero" size="xl" className="w-full" asChild>
+                  <a href="/book" onClick={() => setOpen(false)}>Schedule a Demo</a>
                 </Button>
               </li>
             </ul>

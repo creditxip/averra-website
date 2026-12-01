@@ -3,7 +3,7 @@ import { SectionShell } from "@/components/ui/section-shell";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { useDemoRequest } from "@/context/DemoRequestContext";
+import { bookHref } from "@/lib/booking";
 import { PLANS, TABLE } from "@/components/pricing/plans";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +15,6 @@ const FAQ: [string, string][] = [
 ];
 
 export function PricingSection() {
-  const { openDemo } = useDemoRequest();
   return (
     <SectionShell id="pricing" eyebrow="Pricing" title="Transparent Starting Prices." tone="dark">
       <p className="mt-5 max-w-2xl text-lg text-on-dark/70">A one-time implementation to set up your school, plus a monthly subscription. Final pricing is tailored to your institution.</p>
@@ -33,8 +32,8 @@ export function PricingSection() {
               {p.features.map((f) => <li key={f} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-mint" aria-hidden />{f}</li>)}
             </ul>
             {p.note && <p className="mt-5 text-xs text-on-dark/60">{p.note}</p>}
-            <Button variant={p.highlight ? "hero" : "outline"} size="xl" className={cn("mt-8 w-full", !p.highlight && "border-on-dark/20 bg-transparent text-on-dark hover:bg-on-dark/10 hover:text-on-dark")} onClick={() => openDemo(`AVERRA ${p.name}`)}>
-              {p.cta}
+            <Button variant={p.highlight ? "hero" : "outline"} size="xl" className={cn("mt-8 w-full", !p.highlight && "border-on-dark/20 bg-transparent text-on-dark hover:bg-on-dark/10 hover:text-on-dark")} asChild>
+              <a href={bookHref(`AVERRA ${p.name}`)}>{p.cta}</a>
             </Button>
           </Reveal>
         ))}

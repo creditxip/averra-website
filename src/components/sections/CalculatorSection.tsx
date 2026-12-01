@@ -2,10 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { SectionShell } from "@/components/ui/section-shell";
 import { Estimator } from "@/components/calculator/Estimator";
 import { Button } from "@/components/ui/button";
-import { useDemoRequest } from "@/context/DemoRequestContext";
 
 export function CalculatorSection() {
-  const { openDemo } = useDemoRequest();
   return (
     <SectionShell
       id="calculator"
@@ -25,9 +23,11 @@ export function CalculatorSection() {
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">
           Bring these figures to a conversation about a proposal shaped around your school.
         </p>
-        <Button variant="hero" size="xl" className="mt-6" onClick={() => openDemo()}>
-          Schedule a Personalized Demo
-          <ArrowRight aria-hidden />
+        <Button variant="hero" size="xl" className="mt-6" asChild>
+          <a href="/book">
+            Schedule a Personalized Demo
+            <ArrowRight aria-hidden />
+          </a>
         </Button>
       </div>
     </SectionShell>
