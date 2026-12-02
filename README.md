@@ -35,6 +35,28 @@ Submit the demo form. The inbox should get a message titled `New AVERRA demo req
 
 If the variable is missing, the form still saves the request and the browser logs a warning. If the email itself fails, a saved request still shows as received.
 
+### Private interactive demo
+
+`/demo` is not linked from the marketing site. It renders only when the URL includes an access code from `VITE_DEMO_ACCESS_CODES`, a comma-separated list read at build time.
+
+Shareable link:
+
+```text
+https://<your-host>/demo?access=CODE
+```
+
+Issue a code by adding a long random string to the list, then rebuild and redeploy. Revoke it by removing that string and deploying again. Do not commit real codes. Leave the variable unset in any public build you do not intend to open.
+
+This is a client-side gate. The codes are compiled into the JavaScript bundle, so they deter casual visitors and keep the tour off the public site. They are not strong security.
+
+Local development: when the variable is unset, `npm run dev` accepts the fallback code `local-demo`.
+
+```text
+http://localhost:5173/demo?access=local-demo
+```
+
+A production build with the variable unset lets nobody in, including that fallback. `/demo` sends `noindex, nofollow` and `robots.txt` disallows it.
+
 ## Stack
 
 Vite, React, TypeScript, TanStack Start, Tailwind CSS, Framer Motion, and Nitro with the Cloudflare preset.

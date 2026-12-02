@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { DemoRequestProvider } from "@/context/DemoRequestContext";
 import { CalculatorSection } from "@/components/sections/CalculatorSection";
 import { GetStartedSection } from "@/components/sections/GetStartedSection";
-import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Navbar } from "@/components/sections/Navbar";
 import { PricingSection } from "@/components/sections/PricingSection";
@@ -45,20 +44,6 @@ describe("demo calls to action", () => {
       "href",
       "/book?interest=AVERRA+Institutional",
     );
-  });
-
-  it("offers the interactive demo from the nav, footer, and hero", () => {
-    render(
-      <>
-        <Navbar />
-        <Hero />
-        <Footer />
-      </>,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    const demoLinks = screen.getAllByRole("link", { name: "Try the interactive demo" });
-    expect(demoLinks.length).toBeGreaterThanOrEqual(4);
-    for (const link of demoLinks) expect(link).toHaveAttribute("href", "/demo");
   });
 
   it("still opens the details form from the proposal button", () => {
