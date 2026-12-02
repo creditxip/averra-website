@@ -6,6 +6,7 @@ import { GetStartedSection } from "@/components/sections/GetStartedSection";
 import { Hero } from "@/components/sections/Hero";
 import { Navbar } from "@/components/sections/Navbar";
 import { PricingSection } from "@/components/sections/PricingSection";
+import { WebsitesSection } from "@/components/sections/WebsitesSection";
 
 describe("demo calls to action", () => {
   it("sends the nav, hero, pricing, calculator, and final call to action to /book", () => {
@@ -13,6 +14,7 @@ describe("demo calls to action", () => {
       <DemoRequestProvider>
         <Navbar />
         <Hero />
+        <WebsitesSection />
         <PricingSection />
         <CalculatorSection />
         <GetStartedSection />
@@ -24,7 +26,12 @@ describe("demo calls to action", () => {
       "/book#book",
     );
     expect(screen.getByRole("link", { name: "Platform" })).toHaveAttribute("href", "/#platform");
+    expect(screen.getByRole("link", { name: "Websites" })).toHaveAttribute("href", "/#websites");
     expect(screen.getByRole("link", { name: "Schedule a Demo" })).toHaveAttribute("href", "/book");
+    expect(screen.getByRole("link", { name: "Schedule a website conversation" })).toHaveAttribute(
+      "href",
+      "/book",
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     const menuDemos = screen.getAllByRole("link", { name: "Schedule a Demo" });

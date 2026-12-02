@@ -13,6 +13,7 @@ const FAQ: [string, string][] = [
   ["Is the subscription billed monthly or annually?", "Billing terms are agreed in your proposal."],
   ["How is AI usage handled?", "AI features include usage allowances appropriate to your plan. AVERRA does not offer unlimited AI usage; we'll size allowances with you based on your community and expected use."],
   ["Can we start with Essential and upgrade?", "Yes. Schools can start with Essential and move to Plus or Institutional later. Any additional implementation work for new modules is scoped at the time of upgrade."],
+  ["Do you create or improve school websites?", "Yes. Website creation is a new school site, including an admissions and enrollment pathway. Website optimization improves a site you already have: speed, mobile experience, clarity, accessibility basics, that same pathway, SEO basics, and keeping content current. The work is scoped to your school, with a custom quote, and it is separate from the platform packages above. AVERRA does not guarantee search rankings or traffic, and this is not an accessibility certification."],
 ];
 
 export function PricingSection() {
