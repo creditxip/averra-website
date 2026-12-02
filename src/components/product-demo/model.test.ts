@@ -4,6 +4,7 @@ import {
   composeFamilyNote,
   draftFeedback,
   illustrativeHours,
+  illustrativeNoteValue,
   replyToStudent,
   weeklyDigest,
 } from "./model";
@@ -53,6 +54,11 @@ describe("digest and announcement", () => {
 });
 
 describe("illustrative hours", () => {
+  it("multiplies the note inputs without treating them as a promise", () => {
+    expect(illustrativeNoteValue(2, 1, 60, 10)).toEqual({ hours: 80, labor: 800 });
+    expect(illustrativeNoteValue(Number.NaN, -4, 10, 20).hours).toBe(0);
+  });
+
   it("moves when the inputs move and stays an estimate", () => {
     const low = illustrativeHours(4, "conservative");
     const high = illustrativeHours(8, "ambitious");

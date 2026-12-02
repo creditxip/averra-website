@@ -1,40 +1,120 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SCENARIOS, illustrativeHours, type ScenarioId } from "../model";
-import { IMPLEMENTATION_FEE_HIGHER } from "@/components/pricing/plans";
+import { illustrativeNoteValue } from "../model";
+import { IMPLEMENTATION_FEE_HIGHER, PLANS } from "@/components/pricing/plans";
 import { SectionIntro } from "./TeacherSection";
 import { TrustedBy } from "./TrustedBy";
+import { cn } from "@/lib/utils";
+
+const ROLES = ["Student", "Parent", "Teacher", "Administrator"] as const;
+type PrivacyRole = (typeof ROLES)[number];
+
+const MATRIX: { item: string; see: Record<PrivacyRole, string> }[] = [
+  {
+    item: "Own classwork",
+    see: { Student: "Yes", Parent: "If the school allows", Teacher: "Yes", Administrator: "No" },
+  },
+  {
+    item: "Grades",
+    see: { Student: "Own", Parent: "If the school allows", Teacher: "Their classes", Administrator: "School summary" },
+  },
+  {
+    item: "Family notes",
+    see: { Student: "No", Parent: "Their child", Teacher: "The ones they send", Administrator: "Activity only" },
+  },
+  {
+    item: "Wellbeing queue",
+    see: { Student: "No", Parent: "No", Teacher: "If permitted", Administrator: "Designated staff" },
+  },
+];
+
+const LIFECYCLE = [
+  ["Collect", "The school decides what is collected: classwork, notes, and school-approved sources."],
+  ["Use", "Each role sees only what that role permits. The helper uses sources the school approves."],
+  ["Retain", "Retention periods are something your school can configure."],
+  ["Delete", "A school can ask for an export or a deletion. A person reviews the request."],
+] as const;
 
 export function SafetySection() {
-  const points = [
-    [
-      "Privacy by design",
-      "Student work and family notes stay with the school. The demo on this page uses fictional sample data only.",
-    ],
-    [
-      "Data controls",
-      "A school can pause the helper, limit subjects, and require a person to review family-facing drafts.",
-    ],
-    [
-      "Human oversight",
-      "AI drafts wait for a teacher or administrator. The product is designed with student privacy in mind.",
-    ],
-  ];
+  const [role, setRole] = useState<PrivacyRole>("Teacher");
+  const [step, setStep] = useState<(typeof LIFECYCLE)[number][0]>("Collect");
+  const [days, setDays] = useState(90);
+  const [exportAsked, setExportAsked] = useState(false);
+  const [deleteAsked, setDeleteAsked] = useState(false);
+  const [familyGrades, setFamilyGrades] = useState(true);
+  const [helperOn, setHelperOn] = useState(true);
+  const life = LIFECYCLE.find((item) => item[0] === step) ?? LIFECYCLE[0];
+
   return (
-    <div data-section="safety" className="mx-auto max-w-3xl">
+    <div data-section="safety" className="mx-auto max-w-3xl space-y-4">
       <SectionIntro
         kicker="Safety"
-        title="A person stays in the loop."
-        text="Designed with student privacy in mind. Ask us about our security practices."
+        title="Who sees what."
+        text="Designed with student privacy in mind. Ask us for our privacy and security documentation. This screen uses sample settings."
       />
-      <ul className="mt-6 grid gap-3">
-        {points.map(([title, text]) => (
-          <li key={title} className="rounded-2xl border border-hairline bg-card p-4">
-            <p className="text-sm font-semibold">{title}</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
-          </li>
-        ))}
+      <div className="rounded-2xl border border-hairline bg-card p-4">
+        <p className="text-sm font-semibold">Who can see what</p>
+        <div className="mt-3 flex flex-wrap gap-1" role="group" aria-label="Role">
+          {ROLES.map((item) => (
+            <button key={item} type="button" aria-pressed={role === item} onClick={() => setRole(item)} className={cn("rounded-full px-3 py-1 text-xs", role === item ? "bg-navy text-on-dark" : "border border-hairline")}>{item}</button>
+          ))}
+        </div>
+        <ul className="mt-3 space-y-2 text-sm">
+          {MATRIX.map((row) => (
+            <li key={row.item} className="flex items-center justify-between gap-3 rounded-xl bg-muted/50 px-3 py-2">
+              <span>{row.item}</span>
+              <span className="font-medium">{row.see[role]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="rounded-2xl border border-hairline bg-card p-4">
+        <p className="text-sm font-semibold">Data lifecycle · sample</p>
+        <div className="mt-3 flex flex-wrap gap-1">
+          {LIFECYCLE.map(([label]) => (
+            <button key={label} type="button" aria-pressed={step === label} onClick={() => setStep(label)} className={cn("rounded-full px-3 py-1 text-xs", step === label ? "bg-navy text-on-dark" : "border border-hairline")}>{label}</button>
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-muted-foreground">{life[1]}</p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-2xl border border-hairline bg-card p-4 text-sm">
+          <p className="font-semibold">What the helper can use</p>
+          <p className="mt-2 text-muted-foreground">Class material the school approves, and the assignment the student is working on.</p>
+        </div>
+        <div className="rounded-2xl border border-hairline bg-card p-4 text-sm">
+          <p className="font-semibold">What stays out</p>
+          <p className="mt-2 text-muted-foreground">Other students' private notes, and anything the school has not approved as a source.</p>
+        </div>
+      </div>
+      <div className="rounded-2xl border border-hairline bg-card p-4">
+        <p className="text-sm font-semibold">School controls · sample</p>
+        <label className="mt-3 block text-sm" htmlFor="retention-days">Retention period: {days} days</label>
+        <input id="retention-days" type="range" min={30} max={365} step={30} value={days} onChange={(event) => setDays(Number(event.target.value))} className="mt-2 w-full accent-[var(--lavender)]" />
+        <p className="mt-2 text-xs text-muted-foreground">Privacy by default, with retention periods your school can configure.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className="rounded-full border border-hairline px-3 py-1.5 text-sm" onClick={() => setExportAsked(true)}>{exportAsked ? "Export requested · sample" : "Request an export"}</button>
+          <button type="button" className="rounded-full border border-hairline px-3 py-1.5 text-sm" onClick={() => setDeleteAsked(true)}>{deleteAsked ? "Delete requested · sample" : "Request a deletion"}</button>
+        </div>
+        <ul className="mt-3 space-y-1 text-xs text-muted-foreground">
+          <li>Sample log · Teacher opened a family note</li>
+          <li>Sample log · Student asked the helper for a hint</li>
+          <li>Sample log · Administrator left the allowance unchanged</li>
+        </ul>
+      </div>
+      <div className="rounded-2xl border border-hairline bg-card p-4">
+        <p className="text-sm font-semibold">Family controls · sample</p>
+        <button type="button" aria-pressed={familyGrades} className="mt-2 block text-sm" onClick={() => setFamilyGrades((value) => !value)}>{familyGrades ? "Family can see grades" : "Family cannot see grades"}</button>
+        <button type="button" aria-pressed={helperOn} className="mt-1 block text-sm" onClick={() => setHelperOn((value) => !value)}>{helperOn ? "Study helper allowed" : "Study helper off for this student"}</button>
+        <p className="mt-2 text-xs text-muted-foreground">Schools control what families can view, per student and per data type.</p>
+      </div>
+      <ul className="space-y-2 text-sm text-muted-foreground">
+        <li>Role-based access. Students, families, teachers, and administrators each see only what their role permits.</li>
+        <li>Designed for SSO-ready sign-in, encrypted connections, and session controls.</li>
+        <li>No selling of student data, and no use of student data for advertising.</li>
+        <li>The school decides what the helper can use, and remains in control of its data.</li>
+        <li>Answers stay grounded in school-approved sources. AI-generated text is labeled. A person reviews family-facing drafts.</li>
       </ul>
     </div>
   );
@@ -76,56 +156,86 @@ export function OnboardingSection() {
   );
 }
 
+const VALUE_ROLES = [
+  ["Teacher", "One note instead of a separate email, with a draft you still approve."],
+  ["Family", "The same note on the phone, with a reply and a read receipt."],
+  ["Student", "Help that stays inside class material, with a person if they are struggling."],
+  ["Administrator", "A cap, a pause switch, and a queue a person can clear."],
+  ["Cost control", "An allowance the school sets. Use can be paused at the cap."],
+] as const;
+
 export function ValueSection() {
-  const [hours, setHours] = useState(6);
-  const [scenario, setScenario] = useState<ScenarioId>("moderate");
-  const returned = illustrativeHours(hours, scenario);
+  const [teachers, setTeachers] = useState(12);
+  const [notes, setNotes] = useState(8);
+  const [minutes, setMinutes] = useState(6);
+  const [rate, setRate] = useState(45);
+  const result = illustrativeNoteValue(teachers, notes, minutes, rate);
   return (
     <div data-section="value" className="mx-auto max-w-3xl">
       <SectionIntro
         kicker="Value"
-        title="Hours, as an illustration."
-        text="Move the inputs. This is not a measured result, a quote, or a guarantee."
+        title="What changes for each role."
+        text="Illustrative estimate, not a promise. Nothing here is a measured result from a school."
       />
-      <div className="mt-6 rounded-2xl border border-hairline bg-card p-5">
-        <label htmlFor="hours-week" className="text-sm font-medium">
-          Hours a week on family updates: {hours}
-        </label>
-        <input
-          id="hours-week"
-          type="range"
-          min={1}
-          max={20}
-          value={hours}
-          onChange={(event) => setHours(Number(event.target.value))}
-          className="mt-3 w-full accent-[var(--lavender)]"
-        />
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Illustration">
-          {SCENARIOS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={scenario === item.id}
-              onClick={() => setScenario(item.id)}
-              className="rounded-full border border-hairline px-3 py-1 text-xs"
-            >
-              {item.label}
-            </button>
-          ))}
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        {VALUE_ROLES.map(([title, text]) => (
+          <li key={title} className="rounded-2xl border border-hairline bg-card p-4">
+            <p className="text-sm font-semibold">{title}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-2xl border border-hairline p-4 text-sm">
+          <p className="font-semibold">Before</p>
+          <p className="mt-2 text-muted-foreground">A note in email, a grade in another tool, and a student using an outside helper.</p>
         </div>
-        <p className="mt-5 text-sm text-muted-foreground">
-          Illustrative hours over 40 school weeks
-        </p>
-        <p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">
-          {Math.round(returned).toLocaleString("en-US")}
-        </p>
+        <div className="rounded-2xl border border-hairline bg-lavender-soft/60 p-4 text-sm">
+          <p className="font-semibold">With AVERRA</p>
+          <p className="mt-2 text-muted-foreground">The note, the phone, and the helper follow the school's rules. A person still approves.</p>
+        </div>
+      </div>
+      <div className="mt-4 rounded-2xl border border-hairline bg-card p-5">
+        <p className="text-sm font-semibold">Illustrative estimate, not a promise</p>
+        <NumberField id="roi-teachers" label="Teachers" value={teachers} min={1} max={80} onChange={setTeachers} />
+        <NumberField id="roi-notes" label="Notes per week" value={notes} min={1} max={40} onChange={setNotes} />
+        <NumberField id="roi-minutes" label="Minutes per note" value={minutes} min={1} max={30} onChange={setMinutes} />
+        <NumberField id="roi-rate" label="Hourly cost ($)" value={rate} min={0} max={150} onChange={setRate} />
+        <p className="mt-4 text-sm text-muted-foreground">Illustrative hours a year on these notes</p>
+        <p className="text-3xl font-semibold tabular-nums">{Math.round(result.hours).toLocaleString("en-US")}</p>
+        <p className="mt-2 text-sm text-muted-foreground">Illustrative labor figure from your hourly cost</p>
+        <p className="text-3xl font-semibold tabular-nums">${Math.round(result.labor).toLocaleString("en-US")}</p>
       </div>
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-        Illustrative estimate based on the figures and assumptions you enter. Not a quote or a
-        guarantee of savings. Actual results and AVERRA pricing depend on enrollment, AI usage,
-        integrations, customization, support requirements and implementation scope.
+        Illustrative estimate based on the figures and assumptions you enter. Not a quote or a guarantee of savings.
       </p>
+      <div className="mt-4">
+        <p className="text-sm font-semibold">What your school gets</p>
+        <ul className="mt-2 grid gap-2 sm:grid-cols-3">
+          {PLANS.map((plan) => (
+            <li key={plan.name} className="rounded-2xl border border-hairline p-3 text-sm">
+              <p className="font-semibold">{plan.name}</p>
+              <p className="mt-1 text-muted-foreground">Implementation starting at {plan.impl}</p>
+              <p className="text-muted-foreground">{plan.monthly.startsWith("$") ? `Monthly starting at ${plan.monthly}` : plan.monthly}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">{IMPLEMENTATION_FEE_HIGHER}</p>
+        <a href="/#pricing" className="mt-2 inline-flex text-sm font-medium text-lavender">See starting prices</a>
+      </div>
+      <Button variant="hero" className="mt-6 h-11 rounded-full px-5" asChild>
+        <a href="/book">Book a time <ArrowRight aria-hidden /></a>
+      </Button>
     </div>
+  );
+}
+
+function NumberField({ id, label, value, min, max, onChange }: { id: string; label: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
+  return (
+    <label htmlFor={id} className="mt-3 block text-sm">
+      <span className="flex justify-between"><span>{label}</span><span className="tabular-nums">{value}</span></span>
+      <input id={id} type="range" min={min} max={max} value={value} onChange={(event) => onChange(Number(event.target.value))} className="mt-1 w-full accent-[var(--lavender)]" />
+    </label>
   );
 }
 

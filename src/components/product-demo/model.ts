@@ -129,6 +129,18 @@ export function weeklyDigest(latest: string | null): string {
   return `${lead}\n\nAlso this week: lab write-ups are due Thursday, and conferences open next week. Simulated weekly update for Jordan Morgan.`;
 }
 
+/** Illustrative only. Multiplies the inputs; it does not predict a result. */
+export function illustrativeNoteValue(
+  teachers: number,
+  notesPerWeek: number,
+  minutesPerNote: number,
+  hourlyCost: number,
+) {
+  const safe = (value: number) => (Number.isFinite(value) ? Math.max(0, value) : 0);
+  const hours = safe(teachers) * safe(notesPerWeek) * (safe(minutesPerNote) / 60) * 40;
+  return { hours, labor: hours * safe(hourlyCost) };
+}
+
 export function illustrativeHours(hoursPerWeek: number, scenario: ScenarioId): number {
   return estimate({
     enrollment: 842,

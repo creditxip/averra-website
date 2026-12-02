@@ -220,7 +220,8 @@ function Choice<T extends string>({
 }
 
 function ClassPanel() {
-  const [name, setName] = useState<string>(ROSTER[0].name);
+  const shared = useShared();
+  const [name, setName] = useState<string>(ROSTER[0]?.name ?? "Alex Morgan");
   const student = ROSTER.find((item) => item.name === name) ?? ROSTER[0];
   return (
     <LaptopFrame title="Class · AP Biology, Period 2">
@@ -245,20 +246,31 @@ function ClassPanel() {
         ))}
       </ul>
       <p className="mt-4 text-sm text-muted-foreground">
-        {student.name}: {student.detail}. Sample status, not a live gradebook.
+        {student ? `${student.name}: ${student.detail}. ` : ""}Sample status, not a live gradebook.
       </p>
+      {shared.lab.status === "submitted" && (
+        <p className="mt-2 text-sm">Gradebook · Alex Morgan lab received · {shared.lab.submittedAt}. Sample.</p>
+      )}
     </LaptopFrame>
   );
 }
 
 function FeedbackPanel() {
+  const shared = useShared();
   const [approved, setApproved] = useState(false);
+  const [reply, setReply] = useState("I have your lab. We'll talk through the prediction in class.");
+  const [sentReply, setSentReply] = useState(false);
   const draft = draftFeedback("Alex Morgan", "cell structure");
   return (
     <LaptopFrame title="Feedback assistant">
       <p className="text-sm text-muted-foreground">
         A person approves this before it is shared. Simulated draft.
       </p>
+      {shared.lab.status === "submitted" && (
+        <p className="mt-3 rounded-2xl bg-mint-soft p-3 text-sm">
+          Alex Morgan submitted the lab{shared.lab.fileName ? ` · ${shared.lab.fileName}` : ""} · sample time {shared.lab.submittedAt}.
+        </p>
+      )}
       <p className="mt-4 whitespace-pre-wrap rounded-2xl border border-hairline p-4 text-sm leading-relaxed">
         {draft}
       </p>
@@ -276,6 +288,20 @@ function FeedbackPanel() {
           Ready for the teacher to share. Not sent automatically.
         </p>
       )}
+      <label className="mt-4 block text-xs font-medium" htmlFor="reply-alex">Reply to Alex</label>
+      <textarea id="reply-alex" value={reply} onChange={(event) => setReply(event.target.value)} className="mt-1 min-h-20 w-full rounded-2xl border border-hairline p-3 text-sm" />
+      <Button
+        type="button"
+        variant="subtle"
+        className="mt-2 h-10 rounded-full px-4"
+        disabled={sentReply || !reply.trim()}
+        onClick={() => {
+          shared.teacherReplies(reply.trim());
+          setSentReply(true);
+        }}
+      >
+        {sentReply ? "Sent to Alex · simulated" : "Send to Alex"}
+      </Button>
     </LaptopFrame>
   );
 }
