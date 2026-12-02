@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 export const NAV_LINKS: { label: string; href: string; wide?: boolean }[] = [
   { label: "Platform", href: "/#platform" },
+  { label: "Websites", href: "/#websites" },
   { label: "Teachers", href: "/#teachers" },
   { label: "Families", href: "/#families" },
   { label: "AI", href: "/#ai" },
@@ -45,7 +46,7 @@ export function Navbar() {
         <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.href} className={l.wide ? "hidden lg:list-item" : undefined}>
-              <a href={l.href} className="whitespace-nowrap rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <a href={l.href} className="whitespace-nowrap rounded-full px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground xl:px-3.5">
                 {l.label}
               </a>
             </li>

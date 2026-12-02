@@ -11,6 +11,7 @@ import { CalculatorSection } from "@/components/sections/CalculatorSection";
 import { MarketsSection } from "@/components/sections/MarketsSection";
 import { SchoolLogosSection } from "@/components/sections/SchoolLogosSection";
 import { AppsSection } from "@/components/sections/AppsSection";
+import { WebsitesSection } from "@/components/sections/WebsitesSection";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { TrustSection } from "@/components/sections/TrustSection";
 import { GetStartedSection } from "@/components/sections/GetStartedSection";
@@ -22,13 +23,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "AVERRA is the AI-powered platform connecting students, teachers, families and administrators for private schools, colleges and universities.",
+          "AVERRA is the AI-powered platform for private schools, colleges and universities, with website creation and optimization scoped to your school.",
       },
       { property: "og:title", content: "AVERRA — The Modern School Experience, Powered by AI" },
       {
         property: "og:description",
         content:
-          "One branded, AI-powered platform connecting students, teachers, families and administrators at private schools, colleges and universities.",
+          "One branded, AI-powered platform for private schools, colleges and universities, plus website creation and optimization scoped to your school.",
       },
       { name: "twitter:title", content: "AVERRA — The Modern School Experience, Powered by AI" },
       {
@@ -56,6 +57,7 @@ function Index() {
       <MarketsSection />
       <SchoolLogosSection />
       <AppsSection />
+      <WebsitesSection />
       <PricingSection />
       <TrustSection />
       <GetStartedSection />
