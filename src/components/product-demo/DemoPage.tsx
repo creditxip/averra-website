@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DemoExperience } from "./DemoExperience";
+import { PlatformDemo } from "./PlatformDemo";
 import { DemoLocked } from "./DemoLocked";
 import { DEMO_ACCESS_STORAGE_KEY, demoAllowed } from "./access";
 
@@ -37,5 +37,5 @@ export function DemoPage({ urlCode, codes }: { urlCode?: string; codes: readonly
   }, [urlCode, codes]);
 
   if (!demoAllowed(urlCode, storedCode, codes)) return <DemoLocked />;
-  return <DemoExperience />;
+  return <PlatformDemo />;
 }

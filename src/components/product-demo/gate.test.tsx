@@ -35,14 +35,16 @@ describe("private demo gate", () => {
 
   it("opens the tour for a valid code and remembers it for this tab", async () => {
     const { unmount } = render(<DemoPage urlCode="customer-one" codes={codes} />);
-    expect(screen.getByRole("heading", { name: "A short tour of AVERRA." })).toBeInTheDocument();
-    expect(screen.getByText(/Sample data, for demonstration/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "One place for the whole school." }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/Sample data, for demonstration/).length).toBeGreaterThan(0);
     expect(window.sessionStorage.getItem(DEMO_ACCESS_STORAGE_KEY)).toBe("customer-one");
     unmount();
 
     render(<DemoPage codes={codes} />);
     expect(
-      await screen.findByRole("heading", { name: "A short tour of AVERRA." }),
+      await screen.findByRole("heading", { name: "One place for the whole school." }),
     ).toBeInTheDocument();
   });
 });
