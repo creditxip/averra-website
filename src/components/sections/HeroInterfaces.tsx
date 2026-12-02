@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Bell, BookOpen, Check, CheckCircle2, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -198,6 +198,80 @@ function Layer({ x, y, depth, className, float, children }: { x: MotionValue<num
   );
 }
 
+/* ---------- mobile / tablet carousel ---------- */
+const MOBILE_SLIDES: { key: string; tab: string; label: string; node: ReactNode }[] = [
+  { key: "student", tab: "Student", label: "Student dashboard", node: <StudentDashboard /> },
+  { key: "ai", tab: "Ask AI", label: "AI assistant", node: <AiChat /> },
+  { key: "teacher", tab: "Teacher", label: "Teacher workspace", node: <TeacherWorkspace /> },
+];
+
+function MobileCarousel({ reduce }: { reduce: boolean }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const slides = useRef<(HTMLDivElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+
+  const onScroll = useCallback(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const mid = el.scrollLeft + el.clientWidth / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    slides.current.forEach((s, i) => {
+      if (!s) return;
+      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+      if (d < bestDist) { best = i; bestDist = d; }
+    });
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) best = slides.current.length - 1;
+    else if (el.scrollLeft <= 2) best = 0;
+    setActive(best);
+  }, []);
+
+  const goTo = (i: number) => {
+    slides.current[i]?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
+  };
+
+  return (
+    <div>
+      <div
+        ref={scroller}
+        onScroll={onScroll}
+        role="region"
+        aria-label="Product interface previews. Swipe or use the arrow keys to see more."
+        tabIndex={0}
+        className="-mx-6 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto overscroll-x-contain px-6 py-4 [scroll-padding-inline:1.5rem] [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-lavender [&::-webkit-scrollbar]:hidden"
+      >
+        {MOBILE_SLIDES.map((s, i) => (
+          <div
+            key={s.key}
+            ref={(el) => { slides.current[i] = el; }}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${MOBILE_SLIDES.length}: ${s.label}`}
+            className="w-full max-w-[380px] shrink-0 snap-center [&>div]:w-full"
+          >
+            {s.node}
+          </div>
+        ))}
+      </div>
+      <div role="group" aria-label="Choose a product preview" className="mt-1 flex items-center justify-center gap-2">
+        {MOBILE_SLIDES.map((s, i) => (
+          <button
+            key={s.key}
+            type="button"
+            onClick={() => goTo(i)}
+            aria-label={`Show ${s.label} (${i + 1} of ${MOBILE_SLIDES.length})`}
+            aria-current={active === i ? "true" : undefined}
+            className="group inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-lavender"
+          >
+            <span aria-hidden className={cn("h-2 rounded-full transition-all", active === i ? "w-6 bg-lavender" : "w-2 bg-muted-foreground/30")} />
+            <span aria-hidden className={cn(active === i ? "text-foreground" : "text-muted-foreground")}>{s.tab}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function HeroInterfaces() {
   const reduce = useReducedMotion();
   const mx = useMotionValue(0);
@@ -227,11 +301,9 @@ export function HeroInterfaces() {
           <Layer x={x} y={y} depth={30} className="right-44 top-[230px]" float="animate-float [animation-delay:-5s]"><AiChat /></Layer>
         </div>
       </div>
-      {/* Mobile / tablet: simplified stack */}
-      <div className="flex flex-col items-center gap-4 lg:hidden">
-        <div className="w-full max-w-[380px] [&>div]:w-full"><StudentDashboard /></div>
-        <div className="w-full max-w-[380px] [&>div]:w-full"><AiChat /></div>
-        <div className="w-full max-w-[380px] [&>div]:w-full"><TeacherWorkspace /></div>
+      {/* Mobile / tablet: compact swipeable carousel (scroll-snap) */}
+      <div className="lg:hidden">
+        <MobileCarousel reduce={!!reduce} />
       </div>
     </>
   );
