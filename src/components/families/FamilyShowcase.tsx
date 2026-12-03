@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Bell, BookOpen, KeyRound, Lock, RotateCcw, User, CalendarDays, CheckCircle2, Clock, GraduationCap, Megaphone, MessageSquare, Users, type LucideIcon } from "lucide-react";
+import { Bell, BookOpen, KeyRound, Languages, Lock, RotateCcw, User, CalendarDays, CheckCircle2, Clock, GraduationCap, Megaphone, MessageSquare, Users, type LucideIcon } from "lucide-react";
 import { PhoneFrame } from "@/components/ui/phone-frame";
 import { cn } from "@/lib/utils";
 
-type ScreenId = "login" | "home" | "progress" | "assign" | "attend" | "news" | "messages" | "events" | "detail";
+type ScreenId = "login" | "home" | "progress" | "assign" | "attend" | "news" | "messages" | "events" | "languages" | "detail";
 const FEATURES: { id: ScreenId; label: string; icon: LucideIcon; desc: string }[] = [
   { id: "login", label: "Parent login", icon: KeyRound, desc: "Secure sign-in to your family account." },
   { id: "home", label: "Student-linked dashboard", icon: Users, desc: "Every linked child, one calm overview." },
@@ -14,6 +14,7 @@ const FEATURES: { id: ScreenId; label: string; icon: LucideIcon; desc: string }[
   { id: "progress", label: "Academic updates", icon: GraduationCap, desc: "Course progress, where your school authorizes it." },
   { id: "assign", label: "Assignment reminders", icon: BookOpen, desc: "New work, due dates and submissions." },
   { id: "attend", label: "Attendance alerts", icon: Clock, desc: "Know right away about absences and tardies." },
+  { id: "languages", label: "Multilingual communication", icon: Languages, desc: "Family updates and messages in the languages those families speak." },
 ];
 
 const Card = ({ children, className }: { children: React.ReactNode; className?: string }) => <div className={cn("rounded-2xl bg-card p-3 shadow-soft", className)}>{children}</div>;
@@ -67,6 +68,13 @@ function Screen({ id, kid, setKid, go }: { id: ScreenId; kid: "Maya" | "Ethan"; 
         <p className="ml-auto w-[80%] rounded-2xl rounded-br-md bg-navy p-2.5 text-on-dark">Thank you! She's loved this unit.</p>
         <p className="w-[85%] rounded-2xl rounded-bl-md bg-card p-2.5 shadow-soft">Wonderful. The lab report is due Thursday — she's in great shape.</p>
       </div></>);
+    case "languages": return (<><H>Multilingual communication</H>
+      <p className="-mt-2 mb-3 text-[10px] text-muted-foreground">Simulated example · sample wording</p>
+      <div className="space-y-2">
+        <Card className="text-xs"><p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">School update</p><p className="mt-1 font-semibold">Spring Showcase is Thursday at 6 PM.</p></Card>
+        <Card className="text-xs"><p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Same update, for this family</p><p className="mt-1 font-semibold">El espectáculo de primavera es el jueves a las 6 p.m.</p></Card>
+      </div>
+      <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">Schools share family updates and messages in the languages those families speak. Simulated sample — not a measure of coverage or accuracy.</p></>);
     case "events": return (<><H>Upcoming</H><div className="space-y-2">{[["MAR", "26", "Parent-Teacher Conferences", "3:00 PM · Main Hall"], ["APR", "02", "College Info Night", "6:30 PM · Auditorium"], ["APR", "23", "Spring Showcase", "6:00 PM · Arts Center"], ["MAY", "08", "Family Field Day", "North Fields"]].map(([m, d, t, w]) => (
       <Card key={t} className="flex items-center gap-2.5 text-xs"><span className="grid w-10 place-items-center rounded-lg bg-lavender-soft py-1 leading-none"><span className="text-[8px] font-semibold">{m}</span><span className="text-sm font-semibold">{d}</span></span><div><p className="font-semibold">{t}</p><p className="text-muted-foreground">{w}</p></div></Card>
     ))}</div></>);
