@@ -258,6 +258,25 @@ const CATEGORIES: Category[] = [
     ],
   },
   {
+    id: "family-languages",
+    label: "Family languages",
+    tiles: ["parent", "announce"],
+    left: [
+      {
+        title: "Families speak different languages",
+        detail:
+          "An update written in one language can miss families who need it. The same note often has to be rewritten before everyone can read it.",
+      },
+    ],
+    right: [
+      {
+        title: "Multilingual communication",
+        detail:
+          "Averra helps schools share family updates and messages in the languages those families speak. What is translated, and for which families, is set during implementation.",
+      },
+    ],
+  },
+  {
     id: "existing-system-integration",
     label: "Existing system integration",
     tiles: ["lms"],

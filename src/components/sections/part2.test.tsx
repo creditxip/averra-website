@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { DemoRequestProvider } from "@/context/DemoRequestContext";
 import { CompareSection } from "./CompareSection";
+import { FamiliesSection } from "./FamiliesSection";
 import { CalculatorSection } from "./CalculatorSection";
 import { MarketsSection } from "./MarketsSection";
 import { AppsSection } from "./AppsSection";
@@ -105,6 +106,30 @@ describe("sections 6–9 and 11", () => {
     expect(
       screen.getByText(/Publication depends on Apple App Store and Google Play review/),
     ).toBeInTheDocument();
+  });
+
+  it("adds multilingual family communication next to the other pains and features", async () => {
+    const { unmount } = render(<FamiliesSection />);
+    expect(screen.getByRole("button", { name: /Multilingual communication/ })).toBeInTheDocument();
+    expect(
+      screen.getByText("Family updates and messages in the languages those families speak."),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Multilingual communication/ }));
+    expect(await screen.findByText("Simulated example · sample wording")).toBeInTheDocument();
+    const familyText = document.getElementById("families")?.textContent ?? "";
+    expect(familyText).not.toMatch(/\d+\s+languages/i);
+    expect(familyText).not.toMatch(/unlimited/i);
+    unmount();
+
+    render(<CompareSection />);
+    fireEvent.click(screen.getByRole("radio", { name: "Family languages" }));
+    expect(screen.getByText("Families speak different languages")).toBeInTheDocument();
+    expect(screen.getByText("Multilingual communication")).toBeInTheDocument();
+    const compareText = document.getElementById("compare")?.textContent ?? "";
+    expect(compareText).toMatch(/languages those families speak/);
+    expect(compareText).not.toMatch(/\d+\s+languages/i);
+    expect(compareText).not.toMatch(/unlimited/i);
+    expect(compareText).not.toMatch(/FERPA|SOC\s*2/i);
   });
 
   it("keeps the trust section title", () => {
