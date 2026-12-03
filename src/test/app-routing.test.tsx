@@ -32,4 +32,13 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).toBe("/demo");
     expect(matches.at(-1)?.pathname).toBe("/demo");
   });
+
+  it("matches a page for /trust", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/trust");
+
+    expect(matches.at(-1)?.routeId).toBe("/trust");
+    expect(matches.at(-1)?.pathname).toBe("/trust");
+  });
 });

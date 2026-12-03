@@ -23,6 +23,11 @@ export function TrustSection() {
   return (
     <SectionShell id="trust" eyebrow="Trust & responsible AI" title="Built Around the Responsibility of Educating Students." tone="light">
       <p className="mt-5 max-w-2xl text-lg text-muted-foreground">Every part of Averra is designed so schools stay in control of who sees what, and what the AI is allowed to know.</p>
+      <p className="mt-4">
+        <a href="/trust" className="text-sm font-medium text-lavender underline-offset-4 hover:underline">
+          Read the security and privacy commitments
+        </a>
+      </p>
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CARDS.map(({ icon: I, t, d }, i) => (
           <Reveal key={t} delay={(i % 4) * 0.06} className="rounded-2xl border border-border bg-card/80 p-6 backdrop-blur transition hover:-translate-y-0.5 hover:shadow-float">

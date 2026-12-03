@@ -89,6 +89,11 @@ export function BookDemo({ interest }: { interest?: string }) {
           <p className="mt-2 text-xs text-muted-foreground">
             We will reply to arrange a time. Sending details does not book a meeting.
           </p>
+          <p className="mt-6 text-sm text-muted-foreground">
+            <a href="/trust" className="font-medium text-foreground underline-offset-4 hover:underline">
+              Student security and privacy
+            </a>
+          </p>
         </div>
       </div>
     </>

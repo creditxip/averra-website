@@ -12,7 +12,7 @@ export const NAV_LINKS: { label: string; href: string; wide?: boolean }[] = [
   { label: "Families", href: "/#families" },
   { label: "AI", href: "/#ai" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "Trust", href: "/#trust" },
+  { label: "Trust", href: "/trust" },
   { label: "Book a demo", href: "/book#book", wide: true },
 ];
 
