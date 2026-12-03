@@ -21,6 +21,11 @@ export function GetStartedSection() {
           </Button>
           <Button variant="outline" size="xl" className="border-on-dark/25 bg-transparent text-on-dark hover:bg-on-dark/10 hover:text-on-dark" onClick={() => document.getElementById("platform")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })}>Explore Averra</Button>
         </div>
+        <p className="mt-6 text-sm text-on-dark/70">
+          <a href="/trust" className="font-medium text-mint underline-offset-4 hover:underline">
+            Read student security and privacy
+          </a>
+        </p>
       </Reveal>
     </section>
   );
