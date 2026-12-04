@@ -1,87 +1,68 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_CAP,
-  POLISHED_NOTE,
-  ROUGH_NOTE,
-  SUGGESTED_PROMPTS,
-  adminSnapshot,
-  polishNote,
+  announcementDraft,
+  composeFamilyNote,
+  draftFeedback,
+  illustrativeHours,
+  illustrativeNoteValue,
   replyToStudent,
+  weeklyDigest,
 } from "./model";
 
-describe("progress note polish", () => {
-  it("turns the sample draft into the shared parent note", () => {
-    expect(polishNote(ROUGH_NOTE)).toBe(POLISHED_NOTE);
-    expect(POLISHED_NOTE).toMatch(/Alex scored 46\/50/);
-    expect(polishNote("")).toBe(POLISHED_NOTE);
+describe("family note composer", () => {
+  it("changes tone, length, and language without inventing a new student", () => {
+    const warm = composeFamilyNote("Warm", "Standard", "English");
+    const brief = composeFamilyNote("Brief", "Short", "English");
+    const formal = composeFamilyNote("Formal", "Standard", "English");
+    const spanish = composeFamilyNote("Warm", "Standard", "Spanish");
+    expect(warm).toMatch(/46\/50/);
+    expect(brief.length).toBeLessThan(warm.length);
+    expect(formal.startsWith("Dear Jordan")).toBe(true);
+    expect(spanish).toMatch(/46\/50/);
+    expect(spanish).not.toBe(warm);
   });
+});
 
-  it("keeps a note that is not about the sample quiz", () => {
-    const polished = polishNote("field trip is friday");
-    expect(polished.startsWith("Hi Jordan")).toBe(true);
-    expect(polished).toMatch(/field trip is friday/i);
-    expect(polished).not.toMatch(/46\/50/);
+describe("teacher approval draft", () => {
+  it("keeps the comment with the teacher until they approve it", () => {
+    const draft = draftFeedback("Alex Morgan", "cell structure");
+    expect(draft).toMatch(/Alex Morgan/);
+    expect(draft).toMatch(/simulated draft/i);
+    expect(draft).toMatch(/approve/i);
   });
+});
 
-  it("does not stack a second greeting", () => {
-    expect(polishNote("Hi Jordan, the field trip is Friday")).toBe(
-      "Hi Jordan, the field trip is Friday.",
+describe("study helper", () => {
+  it("guides, cites sample class material, and flags wellbeing", () => {
+    const lab = replyToStudent("Help me start the cellular respiration lab");
+    expect(lab.text).toMatch(/what do you expect to measure/i);
+    expect(lab.citation).toMatch(/sample/i);
+    expect(replyToStudent("just give me the answer").text).toMatch(/won't write the answer/i);
+    const flagged = replyToStudent("I'm really overwhelmed");
+    expect(flagged.flag).toMatch(/Flagged to staff/);
+  });
+});
+
+describe("digest and announcement", () => {
+  it("includes the sent note when one exists", () => {
+    expect(weeklyDigest("Alex scored 46/50.")).toMatch(/Alex scored 46\/50/);
+    expect(weeklyDigest(null)).toMatch(/Simulated weekly update/);
+    expect(announcementDraft("Conferences are open.", "Families")).toMatch(
+      /simulated announcement/i,
     );
   });
 });
 
-describe("study helper replies", () => {
-  it("guides the lab instead of finishing it", () => {
-    const reply = replyToStudent(SUGGESTED_PROMPTS[0]!.text);
-    expect(reply.kind).toBe("guide");
-    expect(reply.text).toMatch(/what do you expect to measure/i);
-    expect(reply.flag).toBeUndefined();
+describe("illustrative hours", () => {
+  it("multiplies the note inputs without treating them as a promise", () => {
+    expect(illustrativeNoteValue(2, 1, 60, 10)).toEqual({ hours: 80, labor: 800 });
+    expect(illustrativeNoteValue(Number.NaN, -4, 10, 20).hours).toBe(0);
   });
 
-  it("asks a question instead of giving the glycolysis answer", () => {
-    const reply = replyToStudent(SUGGESTED_PROMPTS[1]!.text);
-    expect(reply.kind).toBe("practice");
-    expect(reply.text).not.toMatch(/cytoplasm/i);
-  });
-
-  it("flags a wellbeing concern for staff", () => {
-    const reply = replyToStudent(SUGGESTED_PROMPTS[2]!.text);
-    expect(reply.kind).toBe("wellbeing");
-    expect(reply.flag).toBe("Flagged to staff · simulated");
-    expect(reply.text).toMatch(/not a counselor/i);
-  });
-
-  it("refuses a request for the finished answer", () => {
-    expect(replyToStudent("just give me the answer to the lab").text).toMatch(
-      /won't write the answer/i,
-    );
-  });
-
-  it("falls back to a next step", () => {
-    expect(replyToStudent("hello there").kind).toBe("fallback");
-  });
-});
-
-describe("administrator snapshot", () => {
-  it("changes the key numbers with the term", () => {
-    const current = adminSnapshot("this", DEFAULT_CAP, false);
-    const previous = adminSnapshot("last", DEFAULT_CAP, false);
-    expect(current.students).toBe(842);
-    expect(previous.students).toBe(816);
-    expect(current.notes).not.toBe(previous.notes);
-    expect(current.helperStatus).toBe("Within the monthly allowance");
-  });
-
-  it("pauses new requests when the cap is below spend", () => {
-    const over = adminSnapshot("this", 400, false);
-    expect(over.overCap).toBe(true);
-    expect(over.spent).toBeGreaterThan(over.cap);
-    expect(over.helperStatus).toMatch(/new requests would pause/i);
-  });
-
-  it("reports a paused helper without calling the allowance unlimited", () => {
-    const paused = adminSnapshot("this", DEFAULT_CAP, true);
-    expect(paused.helperStatus).toBe("Student helper is paused");
-    expect(paused.helperStatus.toLowerCase()).not.toMatch(/unlimited/);
+  it("moves when the inputs move and stays an estimate", () => {
+    const low = illustrativeHours(4, "conservative");
+    const high = illustrativeHours(8, "ambitious");
+    expect(high).toBeGreaterThan(low);
+    expect(low).toBeGreaterThan(0);
   });
 });
